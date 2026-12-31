@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17191d">
+    <meta name="description" content="RollbackNOW: painel de recuperação de deploys.">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./images/icon-192.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <title>RollbackNOW | Acesso</title>
+    <script src="./script/script.js" defer></script>
+</head>
+<body>
+    <!-- Aviso exibido somente quando uma nova versão estiver disponível. -->
+    <aside id="update-banner" class="update-banner" hidden role="status">
+        <span>Uma nova versão do RollbackNOW está disponível.</span>
+        <button id="update-button" type="button">Atualizar agora</button>
+    </aside>
+    <main class="layout">
+        <section class="panel" aria-labelledby="page-title">
+            <img class="brand-logo" src="./images/logo.png" alt="Símbolo RollbackNOW">
+            <h1 id="page-title">Rollback<span>NOW</span></h1>
+            <p class="subtitle">Acesso ao painel de recuperação</p>
+            <!-- Formulário visual: autenticação real dependerá do backend. -->
+            <form id="login-form">
+                <label for="email">E-mail</label>
+                <input id="email" name="email" type="email" autocomplete="username" required placeholder="voce@empresa.com">
+                <label for="password">Senha</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Sua senha">
+                <button class="primary" type="submit">Acessar</button>
+                <p id="login-message" class="message" role="status"></p>
+            </form>
+            <p class="hint">Protótipo: acesso bloqueado até integração com a API de autenticação.</p>
+        </section>
+    </main>
+</body>
+</html>
