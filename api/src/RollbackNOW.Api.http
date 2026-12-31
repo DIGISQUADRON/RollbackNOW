@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:5000
+# Se rodar com o perfil https do launchSettings.json, use:
+# @baseUrl = https://localhost:5001
+
+@owner = DIGISQUADRON
+@repo = RollbackNOW
+@branch = main
+@frontendOrigin = http://localhost:5500
+
+# O login (/auth/github) ocorre via navegador.
+# Para testar endpoints autenticados por aqui, copie o valor do cookie
+# "rollbacknow.session" no DevTools após logar e cole abaixo:
+@sessionCookie = COLE_O_COOKIE_AQUI
+
+### Health check (público)
+GET {{baseUrl}}/health
+
+### Identidade atual (401 sem cookie / 200 com cookie)
+GET {{baseUrl}}/api/me
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Listar repositórios permitidos
+GET {{baseUrl}}/api/github/repos
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Listar branches do repositório
+GET {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/branches
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Listar commits da branch
+GET {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/commits?sha={{branch}}
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Listar workflows do Actions
+GET {{baseUrl}}/api/github/repos/{{owner}}/{{repo}}/workflows
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Teste 404: repositório fora da allowlist
+GET {{baseUrl}}/api/github/repos/outro-owner/outro-repo/branches
+Cookie: rollbacknow.session={{sessionCookie}}
+
+### Logout (exige Origin igual a App:FrontendUrl)
+POST {{baseUrl}}/auth/logout
+Origin: {{frontendOrigin}}
+Cookie: rollbacknow.session={{sessionCookie}}

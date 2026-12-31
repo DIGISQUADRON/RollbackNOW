@@ -6,6 +6,8 @@ using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using RollbackNOW.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 
 var builder = WebApplication.CreateBuilder(args);
 var config = builder.Configuration;
@@ -47,6 +49,12 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
+
+app.UseForwardedHeaders(new ForwardedHeadersOptions
+{
+    ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto
+});
+
 app.UseHttpsRedirection();
 app.UseCors("pwa");
 app.UseAuthentication();
@@ -119,4 +127,5 @@ app.MapPost("/auth/logout", async (HttpContext context) => {
 }).RequireAuthorization();
 
 // Os endpoints de repositórios e rollback exigirão autorização específica e auditoria.
+app.MapGitHubReadEndpoints();
 app.Run();
