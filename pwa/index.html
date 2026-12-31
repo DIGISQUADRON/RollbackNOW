@@ -1,16 +1,51 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/style.css"><link rel="manifest" href="./manifest.json"><title>RollbackNOW</title><script src="./script/script.js" defer></script>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17191d">
+    <meta name="description" content="RollbackNOW - Recuperação de deploys">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./images/icon-192.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <title>RollbackNOW | Login</title>
+    <!-- O tema é aplicado antes da renderização para evitar flashes. -->
+    <script src="./script/theme.js"></script>
+    <script src="./script/script.js" defer></script>
     <script src="./script/config.js" defer></script>
-    <script src="./script/auth.js" defer></script></head><body><aside id="update-banner" hidden>Nova versão <button id="update-button">Atualizar agora</button></aside><main class="layout"><section class="panel"><h1>RollbackNOW</h1>
-            <!-- Mantemos os campos da interface original, mas não coletamos senha do GitHub. -->
+    <script src="./script/auth.js" defer></script>
+</head>
+<body>
+    <!-- Aviso de nova versão, controlado pelo service worker. -->
+    <aside id="update-banner" class="update-banner" hidden role="status">
+        <span>Nova atualização disponível.</span>
+        <button id="update-button" type="button">Atualizar agora</button>
+    </aside>
+    <header class="app-toolbar">
+        <!-- Ícones vetoriais sem dependência externa. O CSS mostra sol ou lua conforme o tema. -->
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.5 14.1A8.6 8.6 0 0 1 9.9 3.5 8.7 8.7 0 1 0 20.5 14.1Z"></path>
+            </svg>
+        </button>
+    </header>
+    <main class="layout">
+        <section class="panel login-panel" aria-labelledby="login-title">
+            <img class="brand-logo" src="./images/logo.png" alt="Logotipo do RollbackNOW" width="120" height="120">
+            <h1 id="login-title">Rollback<span>NOW</span></h1>
+            <p class="subtitle">Acesso seguro ao painel de recuperação</p>
+            <p class="auth-explanation">Você será redirecionado ao GitHub para fazer login e autorizar o RollbackNOW. Depois, retornará automaticamente ao aplicativo.</p>
+            <!-- Não coletamos e-mail nem senha: a autenticação acontece no GitHub. -->
             <form id="login-form">
-                <label for="email">E-mail</label>
-                <input id="email" type="email" autocomplete="off" placeholder="Gerenciado pelo GitHub" disabled>
-                <label for="password">Senha</label>
-                <input id="password" type="password" autocomplete="off" placeholder="Digite somente no GitHub" disabled>
-                <!-- O navegador abre a autorização oficial do GitHub, sem enviar senha ao PWA. -->
-                <button class="primary" id="login-button" type="submit">Entrar com GitHub</button>
+                <button id="login-button" class="primary" type="submit">Entrar com GitHub</button>
                 <p id="login-message" class="message" role="status"></p>
             </form>
-            <p class="hint">Por segurança, o login e a senha são informados diretamente no GitHub.</p>
-        </section></main></body></html>
+        </section>
+    </main>
+</body>
+</html>
