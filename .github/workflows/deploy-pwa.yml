@@ -1,4 +1,4 @@
-# Publica somente a pasta pwa no GitHub Pages.
+# Publicação automática do RollbackNOW PWA
 name: Publicar RollbackNOW PWA
 
 on:
@@ -20,11 +20,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Obter arquivos
@@ -36,8 +33,17 @@ jobs:
       - name: Preparar arquivos do PWA
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "./pwa"
+          path: ./pwa
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Publicar PWA
         id: deployment
         uses: actions/deploy-pages@v4
