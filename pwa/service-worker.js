@@ -1,5 +1,5 @@
 /* Versão 1.2.1: cache estático e atualização somente com confirmação. */
-const VERSION = "1.2.1";
+const VERSION = "1.2.2";
 const CACHE_NAME = `rollbacknow-${VERSION}`;
 const APP_FILES = [
     "./", "./index.html", "./main.html", "./manifest.json",

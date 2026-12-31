@@ -8,13 +8,27 @@
     <link rel="icon" href="./images/icon-192.png">
     <link rel="stylesheet" href="./css/style.css">
     <link rel="stylesheet" href="./css/theme.css">
+	<link rel="stylesheet" href="./css/github-panel.css">
     <title>RollbackNOW | Painel</title>
     <script src="./script/theme.js"></script>
     <script src="./script/script.js" defer></script>
     <script src="./script/config.js" defer></script>
+	<script src="./script/github-panel.js" defer></script>
     <script src="./script/main.js" defer></script>
 </head>
 <body>
+	<section id="rollback-github-panel" class="rn-panel" aria-labelledby="rn-title">
+	  <h2 id="rn-title">Repositórios e histórico</h2>
+	  <p>Explore branches e commits dos repositórios autorizados. Nenhuma alteração é realizada no GitHub.</p>
+	  <div class="rn-panel-grid">
+		<label>Repositório <select id="rn-repos" disabled><option>Carregando...</option></select></label>
+		<label>Branch <select id="rn-branches" disabled><option>Selecione um repositório</option></select></label>
+	  </div>
+	  <button type="button" id="rn-refresh">Atualizar repositórios</button>
+	  <p id="rn-message" role="status" aria-live="polite"></p>
+	  <h3>Últimos commits</h3>
+	  <ol id="rn-commits"></ol>
+	</section>
     <aside id="update-banner" class="update-banner" hidden role="status">
         <span>Nova atualização disponível.</span>
         <button id="update-button" type="button">Atualizar agora</button>

@@ -1,0 +1,10 @@
+/* Painel isolado: respeita o tema já existente do aplicativo. */
+.rn-panel { max-width: 1080px; margin: 1.5rem auto; padding: 1.5rem; border: 1px solid currentColor; border-radius: 14px; color: inherit; background: transparent; }
+.rn-panel h2 { margin-top: 0; }
+.rn-panel-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1rem; }
+.rn-panel label { display: grid; gap: .4rem; font-weight: 600; }
+.rn-panel select, .rn-panel button { font: inherit; padding: .65rem; border: 1px solid #888; border-radius: 8px; background: Canvas; color: CanvasText; }
+.rn-panel button { cursor: pointer; margin-top: 1rem; }
+.rn-panel li { margin: .6rem 0; overflow-wrap: anywhere; }
+.rn-panel small { display: block; opacity: .75; }
+.rn-panel [role=status] { margin-top: 1rem; }
