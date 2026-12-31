@@ -1,7 +1,66 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="./css/style.css"><link rel="manifest" href="./manifest.json"><title>RollbackNOW | Painel</title><script src="./script/script.js" defer></script>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17191d">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./images/icon-192.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/theme.css">
+    <title>RollbackNOW | Painel</title>
+    <script src="./script/theme.js"></script>
+    <script src="./script/script.js" defer></script>
     <script src="./script/config.js" defer></script>
-    <script src="./script/main.js" defer></script></head><body><aside id="update-banner" hidden>Nova versão <button id="update-button">Atualizar agora</button></aside><main class="dashboard"><h1>Painel de recuperação</h1><!-- A identidade vem exclusivamente da API autenticada, não de parâmetros na URL. -->
-        <p id="user-status" role="status">Verificando sessão com o backend...</p>
-        <p id="user-name" hidden></p>
-        <p>Área reservada para os endpoints de consulta de deploys e execução de rollback.</p></main></body></html>
+    <script src="./script/main.js" defer></script>
+</head>
+<body>
+    <aside id="update-banner" class="update-banner" hidden role="status">
+        <span>Nova atualização disponível.</span>
+        <button id="update-button" type="button">Atualizar agora</button>
+    </aside>
+    <header class="topbar">
+        <div class="brand">
+            <img src="./images/logo.png" alt="Logotipo do RollbackNOW" width="48" height="48">
+            <strong>Rollback<span>NOW</span></strong>
+        </div>
+        <div class="toolbar-actions">
+            <!-- Ícones vetoriais sem dependência externa. O CSS mostra sol ou lua conforme o tema. -->
+        <button id="theme-toggle" class="icon-button theme-toggle" type="button" aria-label="Alternar tema" title="Alternar tema">
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.5 14.1A8.6 8.6 0 0 1 9.9 3.5 8.7 8.7 0 1 0 20.5 14.1Z"></path>
+            </svg>
+        </button>
+            <!-- Ícone de saída: mantém o mesmo ID utilizado pelo main.js. -->
+            <button id="logout-button" class="icon-button logout-button" type="button" aria-label="Sair da sessão" title="Sair da sessão" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4"></path>
+                    <path d="M15 17l5-5-5-5M20 12H9"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+    <main class="dashboard">
+        <h1>Painel de recuperação</h1>
+        <!-- Identidade recebida exclusivamente de GET /api/me. -->
+        <section class="panel dashboard-panel" aria-labelledby="session-title">
+            <h2 id="session-title">Sua sessão GitHub</h2>
+            <p id="session-status" role="status">Consultando sessão...</p>
+            <dl id="user-details" class="details" hidden>
+                <div><dt>Usuário</dt><dd id="user-login"></dd></div>
+                <div><dt>ID GitHub</dt><dd id="user-id"></dd></div>
+                <div><dt>Autenticação</dt><dd>GitHub App</dd></div>
+            </dl>
+        </section>
+        <section class="panel dashboard-panel" aria-labelledby="actions-title">
+            <h2 id="actions-title">Operações</h2>
+            <p>Consulta de deploys e rollback serão integrados após a validação dos endpoints e permissões.</p>
+            <button type="button" disabled>Executar rollback (em breve)</button>
+        </section>
+    </main>
+</body>
+</html>
